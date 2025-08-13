@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Thai Fabric Pattern Analyzer - วิเคราะห์ลวดลายผ้าไทยด้วย AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        thai: {
+                            gold: '#FFD700',
+                            red: '#DC143C',
+                            blue: '#1E3A8A',
+                            green: '#059669'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-gradient-to-br from-orange-50 to-red-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-thai-gold to-thai-red rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">🧵</span>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">AI Thai Fabric</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="showSection('home')" class="nav-btn text-gray-700 hover:text-thai-red font-medium">หน้าหลัก</button>
+                    <button onclick="showSection('analyzer')" class="nav-btn text-gray-700 hover:text-thai-red font-medium">วิเคราะห์ลวดลาย</button>
+                    <button onclick="showSection('database')" class="nav-btn text-gray-700 hover:text-thai-red font-medium">ฐานข้อมูลผ้าไทย</button>
+                    <button onclick="showSection('technology')" class="nav-btn text-gray-700 hover:text-thai-red font-medium">เทคโนโลยี</button>
+                    <button onclick="showSection('about')" class="nav-btn text-gray-700 hover:text-thai-red font-medium">เกี่ยวกับเรา</button>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button onclick="showSection('home')" class="block px-3 py-2 text-gray-700 hover:text-thai-red">หน้าหลัก</button>
+                <button onclick="showSection('analyzer')" class="block px-3 py-2 text-gray-700 hover:text-thai-red">วิเคราะห์ลวดลาย</button>
+                <button onclick="showSection('database')" class="block px-3 py-2 text-gray-700 hover:text-thai-red">ฐานข้อมูลผ้าไทย</button>
+                <button onclick="showSection('technology')" class="block px-3 py-2 text-gray-700 hover:text-thai-red">เทคโนโลยี</button>
+                <button onclick="showSection('about')" class="block px-3 py-2 text-gray-700 hover:text-thai-red">เกี่ยวกับเรา</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section-content">
+        <!-- Hero Section -->
+        <div class="relative thai-pattern py-20 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-thai-blue/90 to-thai-red/90"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="fade-in">
+                    <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                        AI เพื่ออนุรักษ์<br>ลวดลายผ้าไทย
+                    </h1>
+                    <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
+                        ระบบวิเคราะห์ลวดลายผ้าไทยด้วยปัญญาประดิษฐ์ เพื่อส่งเสริมการเรียนรู้และอนุรักษ์มรดกทางวัฒนธรรมไทย
+                    </p>
+                    <button onclick="showSection('analyzer')" class="bg-thai-gold hover:bg-yellow-500 text-thai-blue font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 hover:scale-105 shadow-lg">
+                        🔍 เริ่มวิเคราะห์ลวดลาย
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">คุณสมบัติเด่น</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center hover-lift bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-xl">
+                        <div class="w-16 h-16 bg-thai-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🤖</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">AI วิเคราะห์อัตโนมัติ</h3>
+                        <p class="text-gray-600">ใช้โมเดล CNN วิเคราะห์และจำแนกลวดลายผ้าไทยได้อย่างแม่นยำ</p>
+                    </div>
+                    <div class="text-center hover-lift bg-gradient-to-br from-red-50 to-red-100 p-8 rounded-xl">
+                        <div class="w-16 h-16 bg-thai-red rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">📚</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">ฐานข้อมูลครบถ้วน</h3>
+                        <p class="text-gray-600">คลังความรู้ผ้าไทยจากทุกภูมิภาค พร้อมประวัติและเทคนิคการทอ</p>
+                    </div>
+                    <div class="text-center hover-lift bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-xl">
+                        <div class="w-16 h-16 bg-thai-green rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🎯</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">ความแม่นยำสูง</h3>
+                        <p class="text-gray-600">ระบบให้ผลลัพธ์ที่แม่นยำพร้อมระดับความเชื่อมั่น</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pattern Analyzer Section -->
+    <section id="analyzer" class="section-content hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-4">🔍 วิเคราะห์ลวดลายผ้าไทย</h1>
+                <p class="text-gray-600">อัปโหลดภาพผ้าไทยเพื่อให้ AI วิเคราะห์และจำแนกลวดลาย</p>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <div id="uploadArea" class="upload-area rounded-lg p-12 text-center cursor-pointer">
+                    <div id="uploadContent">
+                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">📷</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-2">อัปโหลดภาพผ้าไทย</h3>
+                        <p class="text-gray-500 mb-4">ลากและวางไฟล์ที่นี่ หรือคลิกเพื่อเลือกไฟล์</p>
+                        <button class="bg-thai-blue hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors">
+                            เลือกไฟล์
+                        </button>
+                        <input type="file" id="fileInput" class="hidden" accept="image/*">
+                    </div>
+                    <div id="imagePreview" class="hidden">
+                        <img id="previewImg" class="max-w-full max-h-64 mx-auto rounded-lg shadow-md mb-4">
+                        <p class="text-gray-600 mb-4">ภาพที่เลือก</p>
+                        <button onclick="analyzeImage()" class="bg-thai-red hover:bg-red-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                            🧠 วิเคราะห์ลวดลาย
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Result -->
+            <div id="analysisResult" class="hidden">
+                <div class="result-card rounded-xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">📊 ผลการวิเคราะห์</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <div class="bg-white rounded-lg p-6 shadow-md">
+                                <h4 class="font-bold text-lg text-gray-800 mb-4">ข้อมูลลวดลาย</h4>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">ประเภทผ้า:</span>
+                                        <span id="fabricType" class="font-semibold text-thai-red">มัดหมี่</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">ความแม่นยำ:</span>
+                                        <span id="accuracy" class="font-semibold text-thai-green">92%</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">ภูมิภาค:</span>
+                                        <span id="region" class="font-semibold text-thai-blue">ภาคตะวันออกเฉียงเหนือ</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="bg-white rounded-lg p-6 shadow-md">
+                                <h4 class="font-bold text-lg text-gray-800 mb-4">รายละเอียดเพิ่มเติม</h4>
+                                <p id="fabricDescription" class="text-gray-600 text-sm leading-relaxed">
+                                    ผ้ามัดหมี่เป็นผ้าทอพื้นเมืองของภาคตะวันออกเฉียงเหนือ มีเทคนิคการมัดด้ายก่อนย้อมสี ทำให้เกิดลวดลายที่มีเอกลักษณ์เฉพาะ
+                                </p>
+                                <button onclick="showFabricDetails()" class="mt-4 bg-thai-gold hover:bg-yellow-500 text-thai-blue px-4 py-2 rounded-lg font-medium transition-colors">
+                                    📚 เรียนรู้เพิ่มเติม
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Section -->
+    <section id="database" class="section-content hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center mb-12">
+                <h1 class="text-3xl font-bold text-gray-800 mb-4">📚 ฐานข้อมูลผ้าไทย</h1>
+                <p class="text-gray-600">คลังความรู้ผ้าไทยจากทุกภูมิภาค</p>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-1">
+                        <input type="text" placeholder="ค้นหาชื่อผ้า..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-thai-blue focus:border-transparent">
+                    </div>
+                    <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-thai-blue">
+                        <option>ทุกภูมิภาค</option>
+                        <option>ภาคเหนือ</option>
+                        <option>ภาคกลาง</option>
+                        <option>ภาคตะวันออกเฉียงเหนือ</option>
+                        <option>ภาคใต้</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Fabric Cards -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Mudmee Card -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center">
+                        <span class="text-6xl">🧵</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">ผ้ามัดหมี่</h3>
+                        <p class="text-thai-red font-medium mb-2">ภาคตะวันออกเฉียงเหนือ</p>
+                        <p class="text-gray-600 text-sm mb-4">ผ้าทอพื้นเมืองที่มีเทคนิคการมัดด้ายก่อนย้อมสี ทำให้เกิดลวดลายที่มีเอกลักษณ์</p>
+                        <button onclick="showFabricDetail('mudmee')" class="text-thai-blue hover:text-blue-700 font-medium">อ่านเพิ่มเติม →</button>
+                    </div>
+                </div>
+
+                <!-- Jok Card -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-indigo-400 flex items-center justify-center">
+                        <span class="text-6xl">🌸</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">ผ้าจก</h3>
+                        <p class="text-thai-red font-medium mb-2">ภาคกลาง</p>
+                        <p class="text-gray-600 text-sm mb-4">ผ้าที่มีลวดลายเกิดจากการทอด้วยเทคนิคพิเศษ มักใช้ในงานพิธีการสำคัญ</p>
+                        <button onclick="showFabricDetail('jok')" class="text-thai-blue hover:text-blue-700 font-medium">อ่านเพิ่มเติม →</button>
+                    </div>
+                </div>
+
+                <!-- Yok Dok Card -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-teal-400 flex items-center justify-center">
+                        <span class="text-6xl">🌺</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">ผ้ายกดอก</h3>
+                        <p class="text-thai-red font-medium mb-2">ภาคเหนือ</p>
+                        <p class="text-gray-600 text-sm mb-4">ผ้าที่มีลวดลายดอกไม้นูนขึ้นมาจากพื้นผ้า สวยงามและประณีต</p>
+                        <button onclick="showFabricDetail('yokdok')" class="text-thai-blue hover:text-blue-700 font-medium">อ่านเพิ่มเติม →</button>
+                    </div>
+                </div>
+
+                <!-- Kab Bua Card -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift">
+                    <div class="h-48 bg-gradient-to-br from-yellow-400 to-orange-400 flex items-center justify-center">
+                        <span class="text-6xl">🪷</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">ผ้ากาบบัว</h3>
+                        <p class="text-thai-red font-medium mb-2">ภาคใต้</p>
+                        <p class="text-gray-600 text-sm mb-4">ผ้าที่มีลวดลายคล้ายกาบบัว เป็นเอกลักษณ์ของภาคใต้</p>
+                        <button onclick="showFabricDetail('kabbua')" class="text-thai-blue hover:text-blue-700 font-medium">อ่านเพิ่มเติม →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section id="technology" class="section-content hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center mb-12">
+                <h1 class="text-3xl font-bold text-gray-800 mb-4">🔬 เทคโนโลยีเบื้องหลัง</h1>
+                <p class="text-gray-600">ระบบ AI ที่ใช้ในการวิเคราะห์ลวดลายผ้าไทย</p>
+            </div>
+
+            <!-- Process Flow -->
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">ขั้นตอนการทำงาน</h2>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-thai-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl">1</span>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-2">เก็บข้อมูล</h3>
+                        <p class="text-sm text-gray-600">รวบรวมภาพผ้าไทยจากแหล่งต่างๆ</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-thai-red rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl">2</span>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-2">ปรับภาพ</h3>
+                        <p class="text-sm text-gray-600">ปรับขนาด 224x224 และ Normalize</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-thai-green rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl">3</span>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-2">Train CNN</h3>
+                        <p class="text-sm text-gray-600">ฝึกโมเดล Convolutional Neural Network</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-thai-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl">4</span>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-2">วิเคราะห์</h3>
+                        <p class="text-sm text-gray-600">ทำนายลวดลายผ้าใหม่</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CNN Architecture -->
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">โครงสร้าง CNN Model</h2>
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <div class="flex flex-wrap justify-center items-center gap-4">
+                        <div class="bg-blue-100 px-4 py-2 rounded-lg text-center">
+                            <div class="font-semibold text-blue-800">Input Layer</div>
+                            <div class="text-sm text-blue-600">224×224×3</div>
+                        </div>
+                        <span class="text-gray-400">→</span>
+                        <div class="bg-green-100 px-4 py-2 rounded-lg text-center">
+                            <div class="font-semibold text-green-800">Conv2D</div>
+                            <div class="text-sm text-green-600">32 filters</div>
+                        </div>
+                        <span class="text-gray-400">→</span>
+                        <div class="bg-yellow-100 px-4 py-2 rounded-lg text-center">
+                            <div class="font-semibold text-yellow-800">MaxPool</div>
+                            <div class="text-sm text-yellow-600">2×2</div>
+                        </div>
+                        <span class="text-gray-400">→</span>
+                        <div class="bg-purple-100 px-4 py-2 rounded-lg text-center">
+                            <div class="font-semibold text-purple-800">Dense</div>
+                            <div class="text-sm text-purple-600">128 units</div>
+                        </div>
+                        <span class="text-gray-400">→</span>
+                        <div class="bg-red-100 px-4 py-2 rounded-lg text-center">
+                            <div class="font-semibold text-red-800">Output</div>
+                            <div class="text-sm text-red-600">4 classes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technologies Used -->
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">เทคโนโลยีที่ใช้</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-800 mb-4">Frontend</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li>• HTML5 & CSS3</li>
+                            <li>• Tailwind CSS</li>
+                            <li>• JavaScript (ES6+)</li>
+                            <li>• Responsive Design</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-800 mb-4">AI & Backend</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li>• TensorFlow / PyTorch</li>
+                            <li>• Convolutional Neural Network</li>
+                            <li>• Image Preprocessing</li>
+                            <li>• Data Augmentation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-content hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center mb-12">
+                <h1 class="text-3xl font-bold text-gray-800 mb-4">👥 เกี่ยวกับทีมพัฒนา</h1>
+                <p class="text-gray-600">ทีมนักศึกษาที่มุ่งมั่นในการอนุรักษ์วัฒนธรรมไทยด้วยเทคโนโลยี</p>
+            </div>
+
+            <!-- Team Members -->
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">ทีมผู้จัดทำ</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="text-center">
+                        <div class="w-24 h-24 bg-gradient-to-r from-thai-blue to-thai-red rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl">👨‍💻</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-800">นายสมชาย ใจดี</h3>
+                        <p class="text-thai-red font-medium">รหัสนักศึกษา: 65123456789</p>
+                        <p class="text-gray-600 text-sm">ผู้รับผิดชอบ AI Model & Backend</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-24 h-24 bg-gradient-to-r from-thai-green to-thai-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl">👩‍💻</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-800">นางสาวสมหญิง รักเรียน</h3>
+                        <p class="text-thai-red font-medium">รหัสนักศึกษา: 65123456790</p>
+                        <p class="text-gray-600 text-sm">ผู้รับผิดชอบ Frontend & UI/UX</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advisor & Institution -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">อาจารย์ที่ปรึกษา</h3>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-thai-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl">👨‍🏫</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-800">ผศ.ดร.สมศักดิ์ วิชาการ</h4>
+                        <p class="text-gray-600">ภาควิชาวิทยาการคอมพิวเตอร์</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">สถาบันการศึกษา</h3>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-thai-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl">🏛️</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-800">มหาวิทยาลัยเทคโนโลยีไทย</h4>
+                        <p class="text-gray-600">คณะวิทยาศาสตร์และเทคโนโลยี</p>
+                        <p class="text-gray-600">ภาควิชาวิทยาการคอมพิวเตอร์</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Info -->
+            <div class="bg-white rounded-xl shadow-lg p-8 mt-8">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">เกี่ยวกับโครงการ</h3>
+                <div class="text-center text-gray-600">
+                    <p class="mb-4">
+                        โครงการ "AI Thai Fabric Pattern Analyzer" เป็นส่วนหนึ่งของวิชาโครงงานวิทยาการคอมพิวเตอร์ 
+                        มุ่งเน้นการใช้เทคโนโลยี AI เพื่อส่งเสริมการเรียนรู้และอนุรักษ์มรดกทางวัฒนธรรมไทย
+                    </p>
+                    <p class="text-sm">
+                        © 2024 AI Thai Fabric Pattern Analyzer. สงวนลิขสิทธิ์.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <div class="w-8 h-8 bg-gradient-to-r from-thai-gold to-thai-red rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold">🧵</span>
+                </div>
+                <span class="text-xl font-bold">AI Thai Fabric</span>
+            </div>
+            <p class="text-gray-400">เทคโนโลยี AI เพื่ออนุรักษ์และส่งเสริมมรดกทางวัฒนธรรมไทย</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentSection = 'home';
+        let uploadedImage = null;
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            currentSection = sectionName;
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-thai-red', 'font-bold');
+                btn.classList.add('text-gray-700');
+            });
+            
+            // Close mobile menu
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // File upload functions
+        function initializeUpload() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const uploadContent = document.getElementById('uploadContent');
+            const imagePreview = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImg');
+
+            // Click to upload
+            uploadArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            // File input change
+            fileInput.addEventListener('change', (e) => {
+                handleFileSelect(e.target.files[0]);
+            });
+
+            // Drag and drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                handleFileSelect(e.dataTransfer.files[0]);
+            });
+
+            function handleFileSelect(file) {
+                if (file && file.type.startsWith('image/')) {
+                    uploadedImage = file;
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        previewImg.src = e.target.result;
+                        uploadContent.classList.add('hidden');
+                        imagePreview.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+        }
+
+        // Analysis functions
+        function analyzeImage() {
+            if (!uploadedImage) return;
+
+            // Show loading state
+            const analyzeBtn = document.querySelector('#imagePreview button');
+            const originalText = analyzeBtn.innerHTML;
+            analyzeBtn.innerHTML = '🔄 กำลังวิเคราะห์...';
+            analyzeBtn.disabled = true;
+
+            // Simulate analysis (replace with actual API call)
+            setTimeout(() => {
+                showAnalysisResult();
+                analyzeBtn.innerHTML = originalText;
+                analyzeBtn.disabled = false;
+            }, 2000);
+        }
+
+        function showAnalysisResult() {
+            // Simulate random results
+            const fabrics = [
+                { type: 'มัดหมี่', region: 'ภาคตะวันออกเฉียงเหนือ', accuracy: '92%', description: 'ผ้าทอพื้นเมืองที่มีเทคนิคการมัดด้ายก่อนย้อมสี ทำให้เกิดลวดลายที่มีเอกลักษณ์เฉพาะ' },
+                { type: 'ผ้าจก', region: 'ภาคกลาง', accuracy: '88%', description: 'ผ้าที่มีลวดลายเกิดจากการทอด้วยเทคนิคพิเศษ มักใช้ในงานพิธีการสำคัญ' },
+                { type: 'ผ้ายกดอก', region: 'ภาคเหนือ', accuracy: '85%', description: 'ผ้าที่มีลวดลายดอกไม้นูนขึ้นมาจากพื้นผ้า สวยงามและประณีต' },
+                { type: 'ผ้ากาบบัว', region: 'ภาคใต้', accuracy: '90%', description: 'ผ้าที่มีลวดลายคล้ายกาบบัว เป็นเอกลักษณ์ของภาคใต้' }
+            ];
+
+            const randomFabric = fabrics[Math.floor(Math.random() * fabrics.length)];
+
+            document.getElementById('fabricType').textContent = randomFabric.type;
+            document.getElementById('accuracy').textContent = randomFabric.accuracy;
+            document.getElementById('region').textContent = randomFabric.region;
+            document.getElementById('fabricDescription').textContent = randomFabric.description;
+
+            document.getElementById('analysisResult').classList.remove('hidden');
+            document.getElementById('analysisResult').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showFabricDetails() {
+            showSection('database');
+        }
+
+        function showFabricDetail(fabricType) {
+            alert(`แสดงรายละเอียดของ${fabricType} (ฟีเจอร์นี้จะพัฒนาในเวอร์ชันถัดไป)`);
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeUpload();
+            showSection('home');
+        });
+
+        // Smooth scrolling for internal links
+        document.addEventListener('click', (e) => {
+            if (e.target.matches('a[href^="#"]')) {
+                e.preventDefault();
+                const target = document.querySelector(e.target.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'95adff5581614ba1',t:'MTc1MTc5MzMyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
